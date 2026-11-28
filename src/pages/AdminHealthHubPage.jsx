@@ -227,7 +227,11 @@ function AdminHealthHubPage() {
       const response = await fetch(endpoint, {
         method: isEditing ? 'PATCH' : 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${accessToken}` },
-        body: JSON.stringify({ ...payload, status: isEditing ? requestedStatus : 'draft' }),
+        body: JSON.stringify({
+          ...payload,
+          status: isEditing ? requestedStatus : 'draft',
+          reviewConfirmed,
+        }),
       })
       const result = await response.json()
       if (!response.ok) throw new Error(result.message || 'Unable to save this article.')
